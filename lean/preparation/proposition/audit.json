@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Tuples that never arise from a model and Clifford code leave the function's value unconstrained. The source asks about the realized tuples.",
+      "clause": "uniform-rule",
+      "conclusion": "One function must assign a single Boolean value to each triple. All admissible models and codes with that triple receive that value.",
+      "definitions": "The product of three natural-number domains is written as a curried function to Bool. In this setting specification by a rule means that the property has a well-defined truth value on each triple.",
+      "dependencies": "Relabeling any finite group transports its group law, action and subgroup orders to a finite carrier in the universe of the target. An orthonormal basis identifies the Hilbert space with the finite coordinate space.",
+      "hypotheses": "Finite groups and nonzero finite-dimensional complex Hilbert spaces supply the model domain. The model and Clifford predicates gate the rule's specification.",
+      "nonvacuity": "The identity representation of the trivial group on a complex line supplies a projective error model and its full line is a Clifford code.",
+      "quantifiers": "The classifier is existentially quantified before the model, dimension, group and code are universally quantified. Its inputs are the three orders alone.",
+      "scope_and_credit": "Eidesen poses this question in Section 11 of the third version. The extension to arbitrary projective error models is the explicit motivation in the paragraph introducing Question 11.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Dimension zero is excluded by the final guard. In dimension one projective faithfulness forces the group to be trivial because every unitary is scalar.",
+      "clause": "projective-error-model",
+      "conclusion": "The four conjuncts characterize precisely the representations admitted as projective error models on the coordinate realization of the ambient Hilbert space.",
+      "definitions": "Two unitary matrices give equal projective classes exactly when they differ by a unit scalar. The multiplication relation with a unit scalar expresses preservation of the group product in the quotient.",
+      "dependencies": "The equivalence uses the quotient by scalar unitaries in Section 2.2. Unitarity gives a nonzero matrix in positive dimension, so the phase of each multiplication relation is unique and associativity gives the cocycle identity.",
+      "hypotheses": "A positive finite dimension and a finite group accompany the unitary, projective, projectively faithful and irreducible representation requirements.",
+      "nonvacuity": "The trivial group on a complex line satisfies the arithmetic and irreducibility conditions and allows the identity as the chosen unitary.",
+      "quantifiers": "All matrices in the group-indexed family are unitary, the scalar-product relation holds for every ordered pair, and irreducibility tests every invariant complex subspace.",
+      "scope_and_credit": "Section 2.2 and Definition 3.2 of the third version supply the domain, the product convention, projective faithfulness and irreducibility.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A subgroup contains the identity, so its order is positive when clearing the denominator. The full ambient space is allowed and the whole group witnesses its Clifford condition.",
+      "clause": "clifford-code",
+      "conclusion": "By twisted Frobenius reciprocity, the inclusion of the code gives a nonzero intertwiner from the induced action into the ambient action. Its image is the whole ambient space by irreducibility. Equal dimensions make it an isomorphism, and an isomorphism implies the dimension equality.",
+      "definitions": "The invariant submodules below the code correspond to subspaces of the restricted action. The dimension condition is the dimension of the twisted induced representation expressed by clearing the subgroup order.",
+      "dependencies": "Section 2.4 gives the coset basis and Frobenius reciprocity for the multiplier of the fixed ambient action. Definition 5.8 supplies the three subgroup requirements.",
+      "hypotheses": "The ambient representation is irreducible by the model predicate. The code carries its restricted action with the restriction of the same multiplier.",
+      "nonvacuity": "The trivial model and the whole space satisfy all three requirements. The proper-subspace case remains available for other groups.",
+      "quantifiers": "The code must be nonzero and there must exist a subgroup preserving it whose action has no proper nonzero invariant subspace inside it.",
+      "scope_and_credit": "Eidesen's definition permits any subgroup with the three required properties. The target expresses the induced-isomorphism condition using its equivalent finite-dimensional test.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The identity element belongs because its projective representative is scalar. For the full space the projection is the identity and the logical subgroup is the whole group.",
+      "clause": "logical-subgroup",
+      "conclusion": "The set constructed in Lean has exactly the elements in the logical subgroup defined by Eidesen, so its finite cardinality is the logical subgroup order.",
+      "definitions": "The star projection onto the code is its orthogonal projection. Equality of the maps is expressed by their pointwise agreement in the two composition orders.",
+      "dependencies": "Definition 6.1 provides the projection equation and identifies the resulting set as a subgroup. Set cardinality reads its order inside the finite carrier.",
+      "hypotheses": "The code is a complex subspace of a finite-dimensional Hilbert space. Its orthogonal projection is defined on the whole space.",
+      "nonvacuity": "The full-space Clifford code in the trivial model gives a logical subgroup of order one.",
+      "quantifiers": "Membership is tested for each group element, and the two compositions must agree on every vector of the ambient space.",
+      "scope_and_credit": "This is the first order in Question 11.1, with the logical operators and their projection formula credited to Eidesen.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a nonzero code the scalar of a member is unique. On the full ambient space the scalar elements reduce to the identity by projective faithfulness.",
+      "clause": "stabilizer-subgroup",
+      "conclusion": "The resulting set is the stabilizer subgroup from Definition 6.1 and its finite cardinality is the second input of the classifier.",
+      "definitions": "The two occurrences of the star projection implement compression before and after applying the group element. Multiplication by the unit scalar acts on the projected vector.",
+      "dependencies": "The paper identifies the compressed-unit-scalar set as a subgroup in Definition 6.1. Finite set cardinality computes its group order.",
+      "hypotheses": "The finite-dimensional ambient space gives the orthogonal projection. Only unit-modulus scalars qualify in the membership condition.",
+      "nonvacuity": "The identity has a unit-scalar representative by the projective law and therefore belongs to the stabilizer subgroup for any admissible code.",
+      "quantifiers": "For each group element a single complex scalar of modulus one must work for the compression equality on every vector.",
+      "scope_and_credit": "This is the second order in Question 11.1. The projection equation and the unit-circle condition follow Eidesen's definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The trivial subgroup can witness the full space by assigning the scalar phase of the identity representative. A zero eigenspace is excluded by the nonzero requirement.",
+      "clause": "weak-stabilizer-code",
+      "conclusion": "The weak stabilizer predicate holds exactly when some subgroup and assigned phases cut out the code as their common eigenspace.",
+      "definitions": "A complex-valued function on the subgroup with norm one at every argument is a unit-circle-valued function. The pointwise equivalence says the code is the entire common eigenspace.",
+      "dependencies": "Definition 5.2 uses the complex action of subgroup elements and a unit-circle-valued function. Restricting the group argument to the subgroup gives the typed Lean function.",
+      "hypotheses": "The space must be nonzero. Definition 5.2 allows an arbitrary subgroup and a function to the unit circle.",
+      "nonvacuity": "In the trivial model on a complex line, the identity phase on the trivial subgroup recovers the whole line.",
+      "quantifiers": "A subgroup and one phase function on it must exist. For each vector, belonging to the code is equivalent to satisfying the equation for every member of that subgroup.",
+      "scope_and_credit": "The target uses Eidesen's weak stabilizer code from Definition 5.2. Definition 5.1 adds normality for the distinct stabilizer code property.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The rule must also handle whole-space Clifford codes and trivial groups. The three orders are finite for every valid input. Triples realized by no admissible pair impose no condition.",
+      "clause": "three-order-biconditional",
+      "conclusion": "The returned value is true if and only if the code is a weak stabilizer code. Both directions are needed to express determination of that property.",
+      "definitions": "The first and second cardinalities count the two sets defined by the projection equations. Fintype cardinality counts all elements of the error group.",
+      "dependencies": "Question 11.1 uses Definitions 3.2, 5.2, 5.8 and 6.1. Theorem 7.3 explains the motivation by giving the product-order test when the error group has order equal to the square of the dimension.",
+      "hypotheses": "The implication guards supply positive dimension, the full projective error model requirements and the Clifford property of the tested subspace.",
+      "nonvacuity": "The trivial group on a complex line realizes the triple of three ones with weak stabilizer status true, so the guarded equivalence has admissible inputs.",
+      "quantifiers": "For every positive dimension, admissible model and Clifford code, the same Boolean function is evaluated on the two subgroup orders and the ambient group order.",
+      "scope_and_credit": "Question 11.1 is independent of Question 11.2 on ordinary stabilizer codes and Question 11.3 on normality in the nice error basis setting. Eidesen states all three in Section 11.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "cfa6e6e4b50d782b496e08bd4e28c4b1085e6d5228746b20d2cc4c734612334f",
+  "repository": "lean4human/L4H-20261211-030932-DE50-SubgroupOrdersDetermineWeakStabilizerCliffordCodes",
+  "reviewer_operation": "site-review--t_7hiCZKSPuTfrH_NkCfDGmRTX7Ha60UFFid4WrOd0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript and Lean target cover the whole of Question 11.1. The rule is chosen before all finite projective error models and their Clifford codes, and its only inputs are the orders of the logical subgroup, stabilizer subgroup and ambient group. Its output must be true exactly for weak stabilizer codes. The model, Clifford and weak stabilizer conditions match the cited definitions, with twisted induction captured by the equivalent dimension test. Theorem 7.3 supplies the additional-hypothesis case that motivates the question in the source.",
+  "source_digest": "9f194f50bb1ab01fac480c8f28941ce44dff814d4cf1900eda41e51258331d63",
+  "target_id": "proposition"
+}

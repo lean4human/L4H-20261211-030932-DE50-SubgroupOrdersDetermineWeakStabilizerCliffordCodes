@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Is there a single rule $F:\\mathbb N^3\\to\\{\\mathrm{false},\\mathrm{true}\\}$ such that, for every projective error model $(G,\\pi)$ on $V$ and every Clifford code $W\\subseteq V$ for that model,",
+      "id": "uniform-rule",
+      "lean_fragment": "  ∃ decides : ℕ → ℕ → ℕ → Bool,\n    ∀ (d : ℕ) (G : Type) [Group G] [Fintype G]\n      (π : G → Matrix (Fin d) (Fin d) ℂ)\n      (W : Submodule ℂ (EuclideanSpace ℂ (Fin d))),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $G$ be any finite group and $V$ any nonzero finite-dimensional complex Hilbert space. Write $\\mathbb T=\\{z\\in\\mathbb C:|z|=1\\}$ and let $q:\\mathrm U(V)\\to\\mathrm{PU}(V)=\\mathrm U(V)/(\\mathbb T I_V)$ be the quotient by unit scalars. A projective error model consists of $G$ and a map $\\pi:G\\to\\mathrm U(V)$ such that $q\\circ\\pi$ is an injective group homomorphism and the only subspaces invariant under every $\\pi(g)$ are $0$ and $V$.",
+      "id": "projective-error-model",
+      "lean_fragment": "      let V := EuclideanSpace ℂ (Fin d)\n      let act : G → V →ₗ[ℂ] V := fun g => Matrix.toEuclideanLin (π g)\n      let invariant : Set G → Submodule ℂ V → Prop :=\n        fun H Y => ∀ g ∈ H, ∀ v ∈ Y, act g v ∈ Y\n      let isModel : Prop :=\n        (∀ g, π g ∈ Matrix.unitaryGroup (Fin d) ℂ) ∧\n        (∀ x y, ∃ c : ℂ, ‖c‖ = 1 ∧ π x * π y = c • π (x * y)) ∧\n        (∀ x y, (∃ c : ℂ, ‖c‖ = 1 ∧ π x = c • π y) → x = y) ∧\n        (∀ Y : Submodule ℂ V, invariant Set.univ Y → Y = ⊥ ∨ Y = ⊤)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A nonzero subspace $W\\subseteq V$ is a Clifford code if there is a subgroup $H\\le G$ preserving $W$, the restricted projective action of $H$ on $W$ is irreducible, and the projective representation induced from that action to $G$ is equivalent to $\\pi$. Projective induction uses the multiplier of $\\pi$.",
+      "id": "clifford-code",
+      "lean_fragment": "      let clifford : Prop :=\n        W ≠ ⊥ ∧\n          ∃ H : Subgroup G,\n            invariant (H : Set G) W ∧\n            (∀ Y : Submodule ℂ V, Y ≤ W → invariant (H : Set G) Y → Y = ⊥ ∨ Y = W) ∧\n            d * (H : Set G).ncard = Fintype.card G * Module.finrank ℂ W",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $P_W$ denote orthogonal projection onto $W$. The logical subgroup and the stabilizer subgroup are\n$$\n\\begin{aligned}\nL_{(G,\\pi)}(W)&=\\{g\\in G:P_W\\pi(g)=\\pi(g)P_W\\},\\\\\nS_{(G,\\pi)}(W)&=\\{g\\in G:\\exists z\\in\\mathbb T,\\ P_W\\pi(g)P_W=zP_W\\}.\n\\end{aligned}\n$$",
+      "id": "logical-subgroup",
+      "lean_fragment": "      let L : Set G :=\n        {g | ∀ v : V, W.starProjection (act g v) = act g (W.starProjection v)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $P_W$ denote orthogonal projection onto $W$. The logical subgroup and the stabilizer subgroup are\n$$\n\\begin{aligned}\nL_{(G,\\pi)}(W)&=\\{g\\in G:P_W\\pi(g)=\\pi(g)P_W\\},\\\\\nS_{(G,\\pi)}(W)&=\\{g\\in G:\\exists z\\in\\mathbb T,\\ P_W\\pi(g)P_W=zP_W\\}.\n\\end{aligned}\n$$",
+      "id": "stabilizer-subgroup",
+      "lean_fragment": "      let S : Set G :=\n        {g | ∃ c : ℂ, ‖c‖ = 1 ∧\n          ∀ v : V, W.starProjection (act g (W.starProjection v)) = c • W.starProjection v}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A nonzero subspace $W$ is a weak stabilizer code if some subgroup $K\\le G$ and function $f:K\\to\\mathbb T$ satisfy\n$$\nW=\\{v\\in V:\\pi(k)v=f(k)v\\ \\text{for all }k\\in K\\}.\n$$",
+      "id": "weak-stabilizer-code",
+      "lean_fragment": "      let weakStabilizer : Prop :=\n        W ≠ ⊥ ∧\n          ∃ (H : Subgroup G) (f : H → ℂ),\n            (∀ h, ‖f h‖ = 1) ∧\n            ∀ v : V, v ∈ W ↔ ∀ h : H, act (h : G) v = f h • v",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is there a single rule $F:\\mathbb N^3\\to\\{\\mathrm{false},\\mathrm{true}\\}$ such that, for every projective error model $(G,\\pi)$ on $V$ and every Clifford code $W\\subseteq V$ for that model,\n$$\nF\\bigl(|L_{(G,\\pi)}(W)|,\\ |S_{(G,\\pi)}(W)|,\\ |G|\\bigr)=\\mathrm{true}\n\\quad\\Longleftrightarrow\\quad\nW\\text{ is a weak stabilizer code for }(G,\\pi)?\n$$",
+      "id": "three-order-biconditional",
+      "lean_fragment": "      0 < d → isModel → clifford →\n        (decides L.ncard S.ncard (Fintype.card G) = true ↔ weakStabilizer)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d84a347f02656df6b26fb1b49b9d48c692efef71",
+  "reading": {
+    "en": {
+      "contribution": "The Lean statement asks for one Boolean rule on the three group orders. For every admissible model and every Clifford code, the rule returns true exactly when the code is a weak stabilizer code.",
+      "credit": "Jonas Eidesen posed Question 11.1 in Section 11 of the third arXiv version of Projective error models, dated 25 February 2026. His Theorem 7.3 gives the criterion for models from nice error bases.",
+      "motivation": "For projective error models from nice error bases, Eidesen can recognize weak stabilizer Clifford codes from the orders of the logical subgroup, the stabilizer subgroup and the error group. He asks whether these same three orders suffice for arbitrary finite projective error models.",
+      "statement": "Is there a single rule $F:\\mathbb N^3\\to\\{\\mathrm{false},\\mathrm{true}\\}$ such that, for every projective error model $(G,\\pi)$ on $V$ and every Clifford code $W\\subseteq V$ for that model,\n$$\nF\\bigl(|L_{(G,\\pi)}(W)|,\\ |S_{(G,\\pi)}(W)|,\\ |G|\\bigr)=\\mathrm{true}\n\\quad\\Longleftrightarrow\\quad\nW\\text{ is a weak stabilizer code for }(G,\\pi)?\n$$",
+      "title": "Do subgroup orders determine whether a Clifford code is a weak stabilizer code?"
+    },
+    "zh": {
+      "contribution": "Lean 命题要求同一个布尔规则用于所有合格模型和所有 Clifford 码。规则读取上述三个群的阶，并且当且仅当该码是弱稳定子码时返回真。",
+      "credit": "Jonas Eidesen 在 2026 年 2 月 25 日发布的第三版 arXiv 论文《射影误差模型：稳定子码、Clifford 码和弱稳定子码》第 11 节提出问题 11.1。同一论文的定理 7.3 给出好误差基情形的判据。",
+      "motivation": "在好误差基给出的射影误差模型中，逻辑子群、稳定子群和误差群的阶足以判定 Clifford 码是否为弱稳定子码。Eidesen 问这三个阶能否在任意有限射影误差模型中作同样的判定。",
+      "statement": "是否存在统一规则 $F:\\mathbb N^3\\to\\{\\mathrm{false},\\mathrm{true}\\}$，使得对 $V$ 上的每个射影误差模型 $(G,\\pi)$ 及该模型的每个 Clifford 码 $W\\subseteq V$，都有\n$$\nF\\bigl(|L_{(G,\\pi)}(W)|,\\ |S_{(G,\\pi)}(W)|,\\ |G|\\bigr)=\\mathrm{true}\n\\quad\\Longleftrightarrow\\quad\nW\\text{ 是 }(G,\\pi)\\text{ 的弱稳定子码} \\, ?\n$$",
+      "title": "子群阶数能否判定 Clifford 码是否为弱稳定子码？"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-030932-DE50-SubgroupOrdersDetermineWeakStabilizerCliffordCodes",
+  "review_scope": {
+    "boundary_cases": "The positive-dimension guard and the nonzero code condition enforce the source domains. The whole space, the trivial group and the trivial witnessing subgroup are allowed within these domains.",
+    "correspondence": {
+      "conclusion": "For a single rule on three group orders, truth of its output agrees in both directions with the weak stabilizer property in every admissible instance.",
+      "correspondence": "The quotient conditions are equivalent to multiplication up to unit phase and injectivity modulo phase. The twisted-induction condition is equivalent to the dimension test by the surjective intertwiner from the induced representation. Projection equalities and common eigenspaces are tested pointwise.",
+      "definitions": "Definitions 3.2, 5.2, 5.8 and 6.1 specify the projective error model, the weak stabilizer and Clifford predicates, and the two subgroups whose orders are used.",
+      "hypotheses": "The ambient space is a nonzero finite-dimensional complex Hilbert space. The finite group acts by a projectively faithful irreducible unitary projective representation, and the tested subspace satisfies the Clifford predicate.",
+      "reviewer": "site-review--t_7hiCZKSPuTfrH_NkCfDGmRTX7Ha60UFFid4WrOd0",
+      "scope": "The question extends the nice error basis criterion of Theorem 7.3 to all projective error models. The ordinary stabilizer and normality questions in the next two numbered items concern distinct conclusions.",
+      "source_statement": "Section 11, Question 11.1 asks whether the orders of the logical subgroup, stabilizer subgroup and model group suffice to decide weak stabilizer status for a Clifford code in a projective error model."
+    },
+    "dependencies": "The frozen Lean declaration imports Mathlib for finite groups, complex Euclidean spaces, matrices, submodules, orthogonal projections and cardinalities. The dimension correspondence uses the coset basis and twisted Frobenius reciprocity from Section 2.4 of Eidesen's paper.",
+    "domains": "Use an orthonormal basis to transport any ambient space to complex Euclidean space of its finite dimension. Reindex a finite group to a finite carrier while transporting the multiplication, action and relevant subspaces.",
+    "nonvacuity": "The trivial group represented by the identity on a complex line gives a nonzero projective error model and a whole-space Clifford code. Choosing the trivial subgroup and the identity phase makes it a weak stabilizer code.",
+    "preparer": "site-publication-d84a347f02656df6b26fb1b49b9d48c692efef71",
+    "reviewer": "site-review--t_7hiCZKSPuTfrH_NkCfDGmRTX7Ha60UFFid4WrOd0",
+    "source_sha256": "9f194f50bb1ab01fac480c8f28941ce44dff814d4cf1900eda41e51258331d63",
+    "target_digest": "af9b7e623ee3b2d824e0f5fb5cd0e7ef16062078ce4c3efb9089e1662609dbb4"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jonas Eidesen"
+    ],
+    "locator": "Section 11, Question 11.1, page 22 of the third arXiv version dated 25 February 2026",
+    "path": "README.md",
+    "prior_credit": "Jonas Eidesen posed Question 11.1 and proved the criterion for models arising from nice error bases in Theorem 7.3 of the same paper.",
+    "revision": "d84a347f02656df6b26fb1b49b9d48c692efef71",
+    "sha256": "9f194f50bb1ab01fac480c8f28941ce44dff814d4cf1900eda41e51258331d63"
+  },
+  "source_digest": "9f194f50bb1ab01fac480c8f28941ce44dff814d4cf1900eda41e51258331d63",
+  "sources": {
+    "README.md": {
+      "sha256": "9f194f50bb1ab01fac480c8f28941ce44dff814d4cf1900eda41e51258331d63"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∃ decides : ℕ → ℕ → ℕ → Bool,\n    ∀ (d : ℕ) (G : Type) [Group G] [Fintype G]\n      (π : G → Matrix (Fin d) (Fin d) ℂ)\n      (W : Submodule ℂ (EuclideanSpace ℂ (Fin d))),\n      let V := EuclideanSpace ℂ (Fin d)\n      let act : G → V →ₗ[ℂ] V := fun g => Matrix.toEuclideanLin (π g)\n      let invariant : Set G → Submodule ℂ V → Prop :=\n        fun H Y => ∀ g ∈ H, ∀ v ∈ Y, act g v ∈ Y\n      let isModel : Prop :=\n        (∀ g, π g ∈ Matrix.unitaryGroup (Fin d) ℂ) ∧\n        (∀ x y, ∃ c : ℂ, ‖c‖ = 1 ∧ π x * π y = c • π (x * y)) ∧\n        (∀ x y, (∃ c : ℂ, ‖c‖ = 1 ∧ π x = c • π y) → x = y) ∧\n        (∀ Y : Submodule ℂ V, invariant Set.univ Y → Y = ⊥ ∨ Y = ⊤)\n      let L : Set G :=\n        {g | ∀ v : V, W.starProjection (act g v) = act g (W.starProjection v)}\n      let S : Set G :=\n        {g | ∃ c : ℂ, ‖c‖ = 1 ∧\n          ∀ v : V, W.starProjection (act g (W.starProjection v)) = c • W.starProjection v}\n      let clifford : Prop :=\n        W ≠ ⊥ ∧\n          ∃ H : Subgroup G,\n            invariant (H : Set G) W ∧\n            (∀ Y : Submodule ℂ V, Y ≤ W → invariant (H : Set G) Y → Y = ⊥ ∨ Y = W) ∧\n            d * (H : Set G).ncard = Fintype.card G * Module.finrank ℂ W\n      let weakStabilizer : Prop :=\n        W ≠ ⊥ ∧\n          ∃ (H : Subgroup G) (f : H → ℂ),\n            (∀ h, ‖f h‖ = 1) ∧\n            ∀ v : V, v ∈ W ↔ ∀ h : H, act (h : G) v = f h • v\n      0 < d → isModel → clifford →\n        (decides L.ncard S.ncard (Fintype.card G) = true ↔ weakStabilizer)\n",
+    "state": "preparing",
+    "target_digest": "af9b7e623ee3b2d824e0f5fb5cd0e7ef16062078ce4c3efb9089e1662609dbb4"
+  },
+  "target_id": "proposition"
+}
