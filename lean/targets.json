@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-030932-DE50-SubgroupOrdersDetermineWeakStabilizerCliffordCodes",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Is there a single rule $F:\\mathbb N^3\\to\\{\\mathrm{false},\\mathrm{true}\\}$ such that, for every projective error model $(G,\\pi)$ on $V$ and every Clifford code $W\\subseteq V$ for that model,\n$$\nF\\bigl(|L_{(G,\\pi)}(W)|,\\ |S_{(G,\\pi)}(W)|,\\ |G|\\bigr)=\\mathrm{true}\n\\quad\\Longleftrightarrow\\quad\nW\\text{ is a weak stabilizer code for }(G,\\pi)?\n$$",
+          "title": "Do subgroup orders determine whether a Clifford code is a weak stabilizer code?",
+          "value": "The question asks whether three finite group orders capture the weak stabilizer property of Clifford codes in arbitrary finite projective error models."
+        },
+        "zh": {
+          "statement": "是否存在统一规则 $F:\\mathbb N^3\\to\\{\\mathrm{false},\\mathrm{true}\\}$，使得对 $V$ 上的每个射影误差模型 $(G,\\pi)$ 及该模型的每个 Clifford 码 $W\\subseteq V$，都有\n$$\nF\\bigl(|L_{(G,\\pi)}(W)|,\\ |S_{(G,\\pi)}(W)|,\\ |G|\\bigr)=\\mathrm{true}\n\\quad\\Longleftrightarrow\\quad\nW\\text{ 是 }(G,\\pi)\\text{ 的弱稳定子码} \\, ?\n$$",
+          "title": "子群阶数能否判定 Clifford 码是否为弱稳定子码？",
+          "value": "本题研究在任意有限射影误差模型中，三个有限群的阶是否足以判定 Clifford 码的弱稳定子性质。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Jonas Eidesen"
+        ],
+        "locator": "Section 11, Question 11.1, page 22 of the third arXiv version dated 25 February 2026",
+        "path": "README.md",
+        "prior_credit": "Jonas Eidesen posed Question 11.1 and proved the criterion for models arising from nice error bases in Theorem 7.3 of the same paper.",
+        "revision": "d84a347f02656df6b26fb1b49b9d48c692efef71",
+        "sha256": "9f194f50bb1ab01fac480c8f28941ce44dff814d4cf1900eda41e51258331d63"
+      },
+      "state": "preparing",
+      "target_digest": "af9b7e623ee3b2d824e0f5fb5cd0e7ef16062078ce4c3efb9089e1662609dbb4"
+    }
+  }
 }
