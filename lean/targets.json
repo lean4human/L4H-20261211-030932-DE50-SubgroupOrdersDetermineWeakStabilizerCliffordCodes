@@ -24,6 +24,30 @@
           "value": "本题研究在任意有限射影误差模型中，三个有限群的阶是否足以判定 Clifford 码的弱稳定子性质。"
         }
       },
+      "review": {
+        "boundary_cases": "The positive-dimension guard and the nonzero code condition enforce the source domains. The whole space, the trivial group and the trivial witnessing subgroup are allowed within these domains.",
+        "correspondence": {
+          "conclusion": "For a single rule on three group orders, truth of its output agrees in both directions with the weak stabilizer property in every admissible instance.",
+          "correspondence": "The quotient conditions are equivalent to multiplication up to unit phase and injectivity modulo phase. The twisted-induction condition is equivalent to the dimension test by the surjective intertwiner from the induced representation. Projection equalities and common eigenspaces are tested pointwise.",
+          "definitions": "Definitions 3.2, 5.2, 5.8 and 6.1 specify the projective error model, the weak stabilizer and Clifford predicates, and the two subgroups whose orders are used.",
+          "hypotheses": "The ambient space is a nonzero finite-dimensional complex Hilbert space. The finite group acts by a projectively faithful irreducible unitary projective representation, and the tested subspace satisfies the Clifford predicate.",
+          "reviewer": "site-review--t_7hiCZKSPuTfrH_NkCfDGmRTX7Ha60UFFid4WrOd0",
+          "scope": "The question extends the nice error basis criterion of Theorem 7.3 to all projective error models. The ordinary stabilizer and normality questions in the next two numbered items concern distinct conclusions.",
+          "source_statement": "Section 11, Question 11.1 asks whether the orders of the logical subgroup, stabilizer subgroup and model group suffice to decide weak stabilizer status for a Clifford code in a projective error model."
+        },
+        "dependencies": "The frozen Lean declaration imports Mathlib for finite groups, complex Euclidean spaces, matrices, submodules, orthogonal projections and cardinalities. The dimension correspondence uses the coset basis and twisted Frobenius reciprocity from Section 2.4 of Eidesen's paper.",
+        "domains": "Use an orthonormal basis to transport any ambient space to complex Euclidean space of its finite dimension. Reindex a finite group to a finite carrier while transporting the multiplication, action and relevant subspaces.",
+        "evidence": {
+          "audit_sha256": "e6676d0c217c81d963023b1b55d64458bc1292f9af556f38e3d5e0d461bc5e05",
+          "owner_pull_request": 1,
+          "proposal_sha256": "cfa6e6e4b50d782b496e08bd4e28c4b1085e6d5228746b20d2cc4c734612334f"
+        },
+        "nonvacuity": "The trivial group represented by the identity on a complex line gives a nonzero projective error model and a whole-space Clifford code. Choosing the trivial subgroup and the identity phase makes it a weak stabilizer code.",
+        "preparer": "site-publication-d84a347f02656df6b26fb1b49b9d48c692efef71",
+        "reviewer": "site-review--t_7hiCZKSPuTfrH_NkCfDGmRTX7Ha60UFFid4WrOd0",
+        "source_sha256": "9f194f50bb1ab01fac480c8f28941ce44dff814d4cf1900eda41e51258331d63",
+        "target_digest": "af9b7e623ee3b2d824e0f5fb5cd0e7ef16062078ce4c3efb9089e1662609dbb4"
+      },
       "source": {
         "authors": [
           "Jonas Eidesen"
@@ -34,7 +58,7 @@
         "revision": "d84a347f02656df6b26fb1b49b9d48c692efef71",
         "sha256": "9f194f50bb1ab01fac480c8f28941ce44dff814d4cf1900eda41e51258331d63"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "af9b7e623ee3b2d824e0f5fb5cd0e7ef16062078ce4c3efb9089e1662609dbb4"
     }
   }
